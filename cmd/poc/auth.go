@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/mikogs/gocrud/pkg/registry"
-	"github.com/mikogs/gorestapi"
-	"github.com/mikogs/gorestapi/pkg/jsonreq"
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
-	"github.com/mikogs/gorestapi/pkg/jwtauth"
+	"go.miko.gs/gocrud/pkg/registry"
+	"go.miko.gs/gorestapi"
+	"go.miko.gs/gorestapi/pkg/jsonreq"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/jwtauth"
 )
 
 // audience is the audience of the tokens of the demo, which the API checks, so that tokens of other APIs of the same

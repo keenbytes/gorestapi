@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/mikogs/gocrud/pkg/registry"
+	"go.miko.gs/gocrud/pkg/registry"
 )
 
 // isNotFound checks if err is returned for a record that does not exist, or for an ID that is not valid for the

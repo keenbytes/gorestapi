@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gorestapi/internal/fixtures"
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gorestapi/internal/fixtures"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 // handlerWith returns a new Handler using the shared testService but with the

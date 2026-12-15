@@ -13,7 +13,7 @@ import (
 	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/mikogs/gocrud/pkg/registry"
+	"go.miko.gs/gocrud/pkg/registry"
 )
 
 const (

@@ -2,7 +2,7 @@
 
 The pages of the documentation are listed in the [README](../README.md#documentation).
 
-**gorestapi** is a Go package that mounts a ready-made JSON REST API on top of a [gocrud](https://github.com/mikogs/gocrud) registry. A single handler covers list, read, create, update, and delete for every route you register — with no code generation and no framework lock-in.
+**gorestapi** is a Go package that mounts a ready-made JSON REST API on top of a [gocrud](https://go.miko.gs/gocrud) registry. A single handler covers list, read, create, update, and delete for every route you register — with no code generation and no framework lock-in.
 
 ## How it works
 
@@ -12,8 +12,8 @@ The pages of the documentation are listed in the [README](../README.md#documenta
 
 ```go
 import (
-    "github.com/mikogs/gorestapi"
-    "github.com/mikogs/gocrud/pkg/registry"
+    "go.miko.gs/gorestapi"
+    "go.miko.gs/gocrud/pkg/registry"
 )
 
 reg := registry.New(structs, db, gocrud.Options{Dialect: gocrud.DialectPostgres})
@@ -61,7 +61,7 @@ gorestapi delegates all persistence to gocrud, which supports:
 ## Installation
 
 ```
-go get github.com/mikogs/gorestapi
+go get go.miko.gs/gorestapi
 ```
 
 It adds gocrud `v1.0.0` too. Import the driver of the database yourself, see [Supported databases](#supported-databases).

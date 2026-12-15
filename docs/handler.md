@@ -4,8 +4,8 @@
 
 ```go
 import (
-    "github.com/mikogs/gorestapi"
-    "github.com/mikogs/gocrud/pkg/registry"
+    "go.miko.gs/gorestapi"
+    "go.miko.gs/gocrud/pkg/registry"
 )
 
 reg := registry.New(structs, dbConn, gocrud.Options{Dialect: gocrud.DialectPostgres})
@@ -17,7 +17,7 @@ handler := gorestapi.New(reg, gorestapi.Options{})
 
 | Argument | Type | Description |
 |---|---|---|
-| `reg` | `gorestapi.Registry` | A registry of the structs, usually `*registry.CRUD` of gocrud, see [Registry](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/pkgs/registry.md), or a layer of your application in front of it, see [Business logic](#business-logic) |
+| `reg` | `gorestapi.Registry` | A registry of the structs, usually `*registry.CRUD` of gocrud, see [Registry](https://go.miko.gs/gocrud/blob/v1.0.0/docs/pkgs/registry.md), or a layer of your application in front of it, see [Business logic](#business-logic) |
 | `options` | `gorestapi.Options` | Configuration for the handler (zero value is valid) |
 
 ### Business logic
@@ -362,7 +362,7 @@ handler := gorestapi.New(reg, gorestapi.Options{
 * **A request without credentials**, for which `Authenticate` returns `gorestapi.ErrNoCredentials`, as `Bearer` does for a request without a token, is the `401` problem `UNAUTHORIZED`, with the header `WWW-Authenticate: Bearer`. Another error, e.g. of an expired token, is the same problem, with `WWW-Authenticate: Bearer error="invalid_token"`, as RFC 6750 says. The error is logged at the debug level, and not sent, so that clients cannot learn which part of a token is wrong.
 * **A route with `Anonymous`** serves the requests without credentials, e.g. a sign-up, or public records, with no principal. A request with a token that is not valid is still the `401` problem, so that a client finds out that its token expired. The hooks of the route decide what an anonymous request can do, e.g. `AllowUpdate` rejects a request without a principal.
 * **Tokens are read only from the header**, not from the URL, e.g. `?access_token=`, which is kept in the logs of proxies and in the history of browsers.
-* **The handlers of logins**, e.g. `POST /token`, are of your application, as in the [demo](demo.md#logins): check the password with `VerifyPasswords` of the [registry](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/pkgs/registry.md), respond to an unknown user and a wrong password with the same problem, and limit the logins of each client with a [rate limiter](#rate-limits) of their own, against guessing the passwords.
+* **The handlers of logins**, e.g. `POST /token`, are of your application, as in the [demo](demo.md#logins): check the password with `VerifyPasswords` of the [registry](https://go.miko.gs/gocrud/blob/v1.0.0/docs/pkgs/registry.md), respond to an unknown user and a wrong password with the same problem, and limit the logins of each client with a [rate limiter](#rate-limits) of their own, against guessing the passwords.
 
 **Identity providers.** The tokens of an identity provider of OpenID Connect, e.g. Keycloak, Auth0, Okta or Microsoft Entra ID, are JWTs signed with the keys of its JWKS, which `jwtauth.JWKSValidator` fetches and keeps, see [Validating tokens from a remote issuer](jwt.md#validating-tokens-from-a-remote-issuer). The users log in at the provider, e.g. with the flow of OAuth 2 of a web app, and the API only verifies their tokens:
 
@@ -478,7 +478,7 @@ The handler logs with `log/slog`, with the `Logger` of the options, or `slog.Def
 * **An error of the rate limiter**, e.g. of its Redis, at the error level.
 * **Every request**, with `AccessLog`, at the info level: the `method`, the `route`, e.g. `notes`, the `path`, the `client`, its IP, see [Client IPs](#client-ips), the `status` and the `size` of the response, and the `duration`.
 
-The errors of the queries are logged by the [registry](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/pkgs/registry.md#logging): at the error level for the errors of the database, which are `500` responses, and at the debug level for the errors of a request, e.g. a validation error, which are `400`, `404` and `409` responses. They are not logged again by the handler. Set the logger of the registry with `WithLogger`:
+The errors of the queries are logged by the [registry](https://go.miko.gs/gocrud/blob/v1.0.0/docs/pkgs/registry.md#logging): at the error level for the errors of the database, which are `500` responses, and at the debug level for the errors of a request, e.g. a validation error, which are `400`, `404` and `409` responses. They are not logged again by the handler. Set the logger of the registry with `WithLogger`:
 
 ```go
 logger := slog.New(gorestapi.LogHandler(slog.NewJSONHandler(os.Stderr, nil)))
@@ -489,14 +489,14 @@ handler := gorestapi.New(reg, gorestapi.Options{Routes: routes, Logger: logger, 
 **Request IDs.** Every request has an ID, from its `X-Request-ID` header, e.g. of a proxy or of the client, or a new one when it has none, or one of other characters than letters, digits, `.`, `_` and `-`, or longer than 128 characters, which could change the lines of the logs. The response has it in its `X-Request-ID` header, and `gorestapi.RequestID(ctx)` returns it in the hooks, e.g. for the logs of your application. `gorestapi.LogHandler` wraps a handler of `slog`, and adds the `request_id` attribute to all the records that are logged with the context of a request, by the handler, by the registry and by your code, as above, and the `trace_id` and `span_id` of its span, when OpenTelemetry records it, see [Traces and metrics](#traces-and-metrics):
 
 ```json
-{"time":"...","level":"INFO","msg":"request","hand":"github.com/mikogs/gorestapi.Handler","method":"GET","route":"notes","path":"/api/notes/42","client":"203.0.113.7","status":404,"size":164,"duration":461633,"request_id":"req-1","trace_id":"e78a1928ca73364072ba62df3c5d508f","span_id":"a6983d5ea2195040"}
+{"time":"...","level":"INFO","msg":"request","hand":"go.miko.gs/gorestapi.Handler","method":"GET","route":"notes","path":"/api/notes/42","client":"203.0.113.7","status":404,"size":164,"duration":461633,"request_id":"req-1","trace_id":"e78a1928ca73364072ba62df3c5d508f","span_id":"a6983d5ea2195040"}
 ```
 
 ## Traces and metrics
 
 The handler is instrumented with [OpenTelemetry](https://opentelemetry.io/docs/languages/go/), by its [semantic conventions of HTTP servers](https://opentelemetry.io/docs/specs/semconv/http/http-spans/). It depends only on the API of OpenTelemetry, which records nothing, at almost no cost, until the application sets an SDK, and the SDK chooses where the spans and the metrics go, e.g. Prometheus, an OTLP collector, Jaeger or a vendor:
 
-* **A span of each request**, of the kind server, named by its method and its route, e.g. `GET /notes/{id}`, as the path has the IDs. A method that is not of HTTP is named `HTTP`, so that clients cannot add names. The span has the attributes `http.request.method`, `http.route`, `url.path`, `url.scheme`, `user_agent.original` and `http.response.status_code`. A response of `5xx` has the status `Error`, and the attribute `error.type`, e.g. `500`. The spans of the queries of the [gocrud hook](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/crud/init.md#opentelemetry) are its children.
+* **A span of each request**, of the kind server, named by its method and its route, e.g. `GET /notes/{id}`, as the path has the IDs. A method that is not of HTTP is named `HTTP`, so that clients cannot add names. The span has the attributes `http.request.method`, `http.route`, `url.path`, `url.scheme`, `user_agent.original` and `http.response.status_code`. A response of `5xx` has the status `Error`, and the attribute `error.type`, e.g. `500`. The spans of the queries of the [gocrud hook](https://go.miko.gs/gocrud/blob/v1.0.0/docs/crud/init.md#opentelemetry) are its children.
 * **The trace context** of a request, e.g. the `traceparent` header of a gateway, makes its span a child of the span of the caller, with the global propagator of `otel.SetTextMapPropagator`, e.g. `propagation.TraceContext{}`. Without one, the propagator of OpenTelemetry reads nothing.
 * **The histogram `http.server.request.duration`**, in seconds, by `http.request.method`, `http.route`, `http.response.status_code`, `url.scheme` and `error.type`. The route is `/{path}/` or `/{path}/{id}`, without the prefix of the mount, e.g. `/notes/{id}`.
 * **The providers** are the global ones, of `otel.SetTracerProvider` and `otel.SetMeterProvider`, or the `TracerProvider` and `MeterProvider` of the options.
@@ -565,7 +565,7 @@ mux.HandleFunc("/openapi.json", func(w http.ResponseWriter, _ *http.Request) {
   * the types of the fields, e.g. `date-time` for `time.Time`, `uuid` for a UUID ID, and `nullable` for a pointer,
   * the rules of the `validate` tags, e.g. `required`, `min` and `max`, `email`, and `oneof` as an `enum`, and the `crud_regexp` tag as a `pattern`,
   * the password fields as `writeOnly`, as they are never returned,
-  * the `ID`, and the [creation and modification fields](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/struct.md#4-creation-and-modification-fields), as `readOnly`, as the server sets them,
+  * the `ID`, and the [creation and modification fields](https://go.miko.gs/gocrud/blob/v1.0.0/docs/struct.md#4-creation-and-modification-fields), as `readOnly`, as the server sets them,
   * the relation fields as `readOnly` references to the schemas of the related structs, as they are not saved with a record.
 * **The responses** are the successful responses, and the [problems](#errors) of each operation, by status, with their codes, also `413` and `415` of the bodies, `429` with `RateLimiter`, and `401` with `Authenticate`.
 * **The security**, with `Authenticate`, is the scheme `bearerAuth` of the bearer tokens, of every operation, and optional for the routes with `Anonymous`. `BearerFormat` of `OpenAPIInfo`, e.g. `JWT`, tells the clients the format of the tokens. For other credentials, e.g. cookies, change the `securitySchemes` of the document, e.g. by decoding and encoding it again, when you publish it.
@@ -600,7 +600,7 @@ srv := &http.Server{Addr: ":8080", Handler: mux, ReadHeaderTimeout: 10 * time.Se
 log.Fatal(srv.ListenAndServe())
 ```
 
-After stripping the mount prefix the handler expects URLs of the form `/{path}/{id}` where `path` is a key from `Options.Routes` and `id` is an optional record ID: a number, or a UUID for structs with a `string` ID, see [The ID Field](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/struct.md#1-the-id-field).
+After stripping the mount prefix the handler expects URLs of the form `/{path}/{id}` where `path` is a key from `Options.Routes` and `id` is an optional record ID: a number, or a UUID for structs with a `string` ID, see [The ID Field](https://go.miko.gs/gocrud/blob/v1.0.0/docs/struct.md#1-the-id-field).
 
 ## URL scheme
 
@@ -645,9 +645,9 @@ Returns a paginated, filtered list of records.
 | `filter_val_{Field}` | string | — | Filter value for the named field |
 | `filter_op_{Field}` | string | `eq` | Filter operator for the named field: `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `like`, `match` (PostgreSQL only, with the flag `EnableMatchFilters`), `bit` or `in` |
 
-Values are converted to the type of the field. For `in`, the values are separated with commas, e.g. `filter_val_Status=paid,shipped&filter_op_Status=in`, up to [`MaxInValues`](#options). Times can be written as e.g. `2024-05-01` or `2024-05-01T10:30:00Z`. For a nullable (pointer) field, an empty value is `NULL`: `filter_val_ShippedAt=&filter_op_ShippedAt=eq` lists the records without a value. See the [gocrud registry](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/pkgs/registry.md) for the details.
+Values are converted to the type of the field. For `in`, the values are separated with commas, e.g. `filter_val_Status=paid,shipped&filter_op_Status=in`, up to [`MaxInValues`](#options). Times can be written as e.g. `2024-05-01` or `2024-05-01T10:30:00Z`. For a nullable (pointer) field, an empty value is `NULL`: `filter_val_ShippedAt=&filter_op_ShippedAt=eq` lists the records without a value. See the [gocrud registry](https://go.miko.gs/gocrud/blob/v1.0.0/docs/pkgs/registry.md) for the details.
 
-**Filters on related records.** A field can be a path through relation fields, e.g. `filter_val_Customer.Country=PL` for the orders of customers from Poland, or `filter_val_Items.Product=Mouse` for the orders with such an item, when the path is listed in [`AllowedFilters`](#route), and clients can read its value through a route of the related records. See [Conditions on related records](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/crud/ops.md#conditions-on-related-records) for the details.
+**Filters on related records.** A field can be a path through relation fields, e.g. `filter_val_Customer.Country=PL` for the orders of customers from Poland, or `filter_val_Items.Product=Mouse` for the orders with such an item, when the path is listed in [`AllowedFilters`](#route), and clients can read its value through a route of the related records. See [Conditions on related records](https://go.miko.gs/gocrud/blob/v1.0.0/docs/crud/ops.md#conditions-on-related-records) for the details.
 
 **Filter groups.** The filters are joined with AND. To join filters with OR, put them in a group, by adding the same name of letters, digits or underscores after the field name and a tilde, e.g. `q` in `filter_val_Title~q` and `filter_op_Title~q`. The filters of a group are joined with OR, and the group with AND with the other filters and groups.
 
@@ -673,7 +673,7 @@ An invalid filter is a `400 VALIDATION_FAILED` problem, with the failed rules in
 
 When no records match, `data` is an empty list, `[]`.
 
-**Pages with cursors.** A full page, with `limit` records, has the cursor of the next page in `meta.next`. Pass it as `after`, with the same `limit`, `order`, `order_direction` and filters, to get the records after the last one of the page, e.g. `GET /notes/?limit=20&order=CreatedAt&order_direction=desc&after=eyJv...`. Unlike `offset`, the database reads only the records of the page, also of the last pages of a large table, and no record is missed or repeated when records are added or deleted while the client reads the pages. The page after the last one is empty. See [Pages with cursors](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/crud/ops.md#pages-with-cursors) for the details.
+**Pages with cursors.** A full page, with `limit` records, has the cursor of the next page in `meta.next`. Pass it as `after`, with the same `limit`, `order`, `order_direction` and filters, to get the records after the last one of the page, e.g. `GET /notes/?limit=20&order=CreatedAt&order_direction=desc&after=eyJv...`. Unlike `offset`, the database reads only the records of the page, also of the last pages of a large table, and no record is missed or repeated when records are added or deleted while the client reads the pages. The page after the last one is empty. See [Pages with cursors](https://go.miko.gs/gocrud/blob/v1.0.0/docs/crud/ops.md#pages-with-cursors) for the details.
 
 * A cursor of another order, or a string that is not a cursor, is a `400 VALIDATION_FAILED` problem with `{"after": "type"}` in `errors`, and so is `after` with `offset`.
 * An `order` of a nullable field cannot be in a cursor, so its pages have no `meta.next`, and are read with `offset`.
@@ -718,7 +718,7 @@ Creates a new record. The request body must be a JSON object whose keys match th
 
 For a struct with a `string` ID, `id` is the UUID, e.g. `"0190f5c3-6d1e-7b3a-9c4d-2e5f6a7b8c9d"`.
 
-**Response `400 Bad Request`** (validation failure). `errors` maps the fields that failed to the names of the failed [validation rules](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/struct.md#validation-errors):
+**Response `400 Bad Request`** (validation failure). `errors` maps the fields that failed to the names of the failed [validation rules](https://go.miko.gs/gocrud/blob/v1.0.0/docs/struct.md#validation-errors):
 ```json
 {
   "type": "about:blank",
@@ -733,7 +733,7 @@ For a struct with a `string` ID, `id` is the UUID, e.g. `"0190f5c3-6d1e-7b3a-9c4
 
 **Response `403 Forbidden`:** the problem `FORBIDDEN` of `AllowCreate`. **Response `400 Bad Request`:** also the problem `UNMARSHAL_REQUEST`, of a body that is not a JSON object of the record, and `VALIDATION_FAILED` with e.g. `{"Titel": "unknown"}` in `errors`, of a field that the record does not have. **Responses `413` and `415`:** the problems `REQUEST_TOO_LARGE` and `UNSUPPORTED_MEDIA_TYPE`, see [Request bodies](#request-bodies).
 
-**Response `409 Conflict`**: `UNIQUE_VIOLATION` when a unique field already has the value, `FOREIGN_KEY_VIOLATION` when the record references a record that does not exist, and `VERSION_CONFLICT` when the record has a [version field](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/struct.md#10-version) and the body has a version other than the stored one, as the record was changed since the client read it. A body without the version is saved with the version that was read, so only a client that sends the version it read is protected from overwriting another change.
+**Response `409 Conflict`**: `UNIQUE_VIOLATION` when a unique field already has the value, `FOREIGN_KEY_VIOLATION` when the record references a record that does not exist, and `VERSION_CONFLICT` when the record has a [version field](https://go.miko.gs/gocrud/blob/v1.0.0/docs/struct.md#10-version) and the body has a version other than the stored one, as the record was changed since the client read it. A body without the version is saved with the version that was read, so only a client that sends the version it read is protected from overwriting another change.
 
 ---
 
@@ -805,7 +805,7 @@ An error is a problem of [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), Pro
 | `detail` | string | What went wrong in this request, for a developer. It does not name internal fields, and the details of an error of the server are only in its logs |
 | `instance` | string | The path of the request, as the client sent it, also when the handler is mounted with `http.StripPrefix` |
 | `code` | string | The code of the problem, see below. Clients switch on it, as it is the same with every `ProblemTypeBaseURL` |
-| `errors` | object? | Present on `VALIDATION_FAILED`: the names of the failed [validation rules](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/struct.md#validation-errors) of the fields, e.g. `{"Email": "email"}`, or of the parameters of a list, e.g. `{"filters": "max"}` |
+| `errors` | object? | Present on `VALIDATION_FAILED`: the names of the failed [validation rules](https://go.miko.gs/gocrud/blob/v1.0.0/docs/struct.md#validation-errors) of the fields, e.g. `{"Email": "email"}`, or of the parameters of a list, e.g. `{"filters": "max"}` |
 
 **Types.** With `ProblemTypeBaseURL`, e.g. `https://api.example.com/problems/`, each problem has a type of its own, the base URL followed by the code in lower case, with `-` instead of `_`, e.g. `https://api.example.com/problems/unique-violation`, and the title of the problem:
 

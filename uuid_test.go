@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gocrud/pkg/registry"
 	"github.com/google/uuid"
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gocrud/pkg/registry"
 )
 
 type ApiTicket struct {

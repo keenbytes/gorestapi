@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gocrud/pkg/registry"
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gocrud/pkg/registry"
 )
 
 func TestRequestID(t *testing.T) {

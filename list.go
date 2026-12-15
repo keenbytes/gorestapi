@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gocrud/pkg/registry"
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gocrud/pkg/registry"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 func (h *Handler) handleAPIList(ctx context.Context, w http.ResponseWriter, r *http.Request, key string, route Route) {

@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 // problemType is a type of the problems of the responses, by its code.

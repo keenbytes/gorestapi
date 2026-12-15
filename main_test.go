@@ -6,11 +6,11 @@ import (
 	"os"
 	"testing"
 
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gocrud/pkg/gocrudtest"
+	"go.miko.gs/gocrud/pkg/registry"
+	"go.miko.gs/gorestapi/internal/fixtures"
 	_ "github.com/lib/pq"
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gocrud/pkg/gocrudtest"
-	"github.com/mikogs/gocrud/pkg/registry"
-	"github.com/mikogs/gorestapi/internal/fixtures"
 )
 
 var testUser = "testuser"

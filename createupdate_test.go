@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/mikogs/gorestapi/internal/fixtures"
+	"go.miko.gs/gorestapi/internal/fixtures"
 )
 
 func TestServe_CreateUpdate(t *testing.T) {

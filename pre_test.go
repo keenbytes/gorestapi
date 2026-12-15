@@ -10,8 +10,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gorestapi/internal/fixtures"
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gorestapi/internal/fixtures"
 )
 
 // ---------- PreCreate ----------

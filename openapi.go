@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 // OpenAPIInfo describes the API in its OpenAPI document.

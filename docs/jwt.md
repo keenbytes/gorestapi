@@ -13,7 +13,7 @@ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt-signing-ke
 ```
 
 ```go
-import "github.com/mikogs/gorestapi/pkg/jwtauth"
+import "go.miko.gs/gorestapi/pkg/jwtauth"
 
 signingKey, err := jwtauth.ParsePrivateKeyPEM([]byte(os.Getenv("JWT_SIGNING_KEY")))
 if err != nil {
@@ -274,7 +274,7 @@ import (
     "strings"
     "time"
 
-    "github.com/mikogs/gorestapi/pkg/jwtauth"
+    "go.miko.gs/gorestapi/pkg/jwtauth"
 )
 
 const audience = "myapp"

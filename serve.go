@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
-	"github.com/mikogs/gorestapi/pkg/urlpath"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/urlpath"
 )
 
 func (h *Handler) Serve(w http.ResponseWriter, r *http.Request) {

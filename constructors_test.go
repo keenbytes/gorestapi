@@ -9,9 +9,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gorestapi/internal/fixtures"
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gorestapi/internal/fixtures"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 // Minimal struct variants that map to test_struct via the existing "_" name-stripping:

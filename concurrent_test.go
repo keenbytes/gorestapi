@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 // request serves a request with the handler, and returns its status and response, or an error, as it is called on

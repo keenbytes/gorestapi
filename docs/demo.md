@@ -35,7 +35,7 @@ type Note struct {
 * `crud:"uniq"` makes the email unique. A second user with the same email is rejected with `409 UNIQUE_VIOLATION`.
 * `crud:"pass"` stores the password as a bcrypt hash, and never returns it, see [Password fields](handler.md#password-fields).
 * `fk:user on_delete:cascade` makes `UserID` reference a user, and deleting a user deletes their notes. The server sets it to the user of the token, see [Hooks](#hooks).
-* `ID string` makes gocrud generate a UUID for every new note, see [The ID Field](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/struct.md#1-the-id-field). The URL of a note is e.g. `/api/notes/0190f5c3-6d1e-7b3a-9c4d-2e5f6a7b8c9d`.
+* `ID string` makes gocrud generate a UUID for every new note, see [The ID Field](https://go.miko.gs/gocrud/blob/v1.0.0/docs/struct.md#1-the-id-field). The URL of a note is e.g. `/api/notes/0190f5c3-6d1e-7b3a-9c4d-2e5f6a7b8c9d`.
 * `CreatedAt`, `CreatedBy`, `ModifiedAt` and `ModifiedBy` are set by gocrud, from the time of the request and the user returned by `UserIDFunc`. Values sent by clients are ignored, and an update never changes `CreatedAt` and `CreatedBy`.
 
 ## Database and registry
@@ -52,7 +52,7 @@ reg := registry.New(map[string]func() any{
 reg.Migrate(context.Background())
 ```
 
-`Migrate` creates the tables that do not exist yet, the `user` table before the `note` table that references it, and adds the columns of new fields to existing tables. The registry maps URL path segments to their constructors. In production, keep the changes of the tables in migration files instead, see [Versioned migrations](https://github.com/mikogs/gocrud/blob/v1.0.0/docs/crud/versioned-migrations.md).
+`Migrate` creates the tables that do not exist yet, the `user` table before the `note` table that references it, and adds the columns of new fields to existing tables. The registry maps URL path segments to their constructors. In production, keep the changes of the tables in migration files instead, see [Versioned migrations](https://go.miko.gs/gocrud/blob/v1.0.0/docs/crud/versioned-migrations.md).
 
 ## Logins
 

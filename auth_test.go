@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mikogs/gocrud"
+	"go.miko.gs/gocrud"
 
-	"github.com/mikogs/gorestapi/internal/fixtures"
-	"github.com/mikogs/gorestapi/pkg/jwtauth"
+	"go.miko.gs/gorestapi/internal/fixtures"
+	"go.miko.gs/gorestapi/pkg/jwtauth"
 )
 
 func TestAuthenticate(t *testing.T) {

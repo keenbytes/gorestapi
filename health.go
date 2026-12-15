@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 // CodeServiceUnavailable is the code of the problem of a readiness probe whose check fails.

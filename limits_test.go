@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mikogs/gocrud"
-	"github.com/mikogs/gocrud/pkg/registry"
+	"go.miko.gs/gocrud"
+	"go.miko.gs/gocrud/pkg/registry"
 )
 
 type LimitStruct struct {

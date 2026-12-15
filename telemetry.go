@@ -16,7 +16,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-const telemetryScope = "github.com/mikogs/gorestapi"
+const telemetryScope = "go.miko.gs/gorestapi"
 
 // telemetry has the instruments of OpenTelemetry of the handler, by the semantic conventions of HTTP servers.
 type telemetry struct {

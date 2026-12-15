@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mikogs/gorestapi/pkg/jsonresp"
+	"go.miko.gs/gorestapi/pkg/jsonresp"
 )
 
 func serveProblem(t *testing.T, h http.Handler, method string, path string, body string) (*httptest.ResponseRecorder, map[string]any) {
