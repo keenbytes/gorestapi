@@ -5,11 +5,11 @@ go 1.26.0
 toolchain go1.26.12
 
 require (
-	go.miko.gs/gocrud v1.0.0
-	go.miko.gs/gocrud/otelhook v1.1.0
-	go.miko.gs/gorestapi v0.0.0
 	github.com/prometheus/client_golang v1.24.1
 	github.com/rs/cors v1.11.1
+	go.miko.gs/gocrud v1.1.0
+	go.miko.gs/gocrud/otelhook v1.1.0
+	go.miko.gs/gorestapi v0.0.0
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
 	go.opentelemetry.io/otel/exporters/prometheus v0.69.0
