@@ -2,6 +2,8 @@ module go.miko.gs/gorestapi
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/go-jose/go-jose/v3 v3.0.5

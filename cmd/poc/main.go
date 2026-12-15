@@ -12,12 +12,12 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/rs/cors"
 	"go.miko.gs/gocrud"
 	"go.miko.gs/gocrud/otelhook"
 	"go.miko.gs/gocrud/pkg/registry"
 	"go.miko.gs/gorestapi"
 	"go.miko.gs/gorestapi/pkg/jwtauth"
-	"github.com/rs/cors"
 	_ "modernc.org/sqlite"
 )
 
